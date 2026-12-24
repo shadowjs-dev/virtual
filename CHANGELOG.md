@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0
+
+### Changed
+
+- Laying out a list costs 28% fewer CPU instructions.
+
 ## 1.3.0
 
 ### Changed

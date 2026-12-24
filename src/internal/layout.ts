@@ -175,10 +175,10 @@ export function layoutOf(
   paddingStart: number,
   paddingEnd: number,
 ): Layout {
-  const starts: number[] = [];
-  const sizes: number[] = [];
   // A count that is not a positive number (NaN, negative) is an empty list: a NaN must not reach the arithmetic.
   const rows = count > 0 ? Math.floor(count) : 0;
+  const starts = new Array<number>(rows);
+  const sizes = new Array<number>(rows);
   let cursor = paddingStart;
   for (let index = 0; index < rows; index += 1) {
     const known = measured.get(keyOf(index));
@@ -186,8 +186,8 @@ export function layoutOf(
     // estimate that is not a positive number (0, negative, NaN, Infinity) would put every row at one offset, so the whole list
     // would count as "in view" and only its last rows would render: it lays out as the smallest size instead.
     const size = known !== undefined ? (known > 0 ? known : 0) : usableEstimate(estimate(index));
-    starts.push(cursor);
-    sizes.push(size);
+    starts[index] = cursor;
+    sizes[index] = size;
     cursor += size + gap;
   }
   // The gap after the last row is not there: the end padding follows the last size directly.
